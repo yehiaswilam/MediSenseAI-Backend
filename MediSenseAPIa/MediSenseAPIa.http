@@ -1,0 +1,65 @@
+@host = http://localhost:5296
+# الصق هنا الـ token اللي بيرجع من verify-otp أو login
+@token = paste-token-here
+
+### 1) تسجيل مريض (كود الـ OTP هيظهر في شبّاك التشغيل لو SMTP مش متظبط)
+POST {{host}}/api/auth/register/patient
+Content-Type: application/json
+
+{
+  "fullName": "Test Patient",
+  "email": "patient1@test.local",
+  "password": "Patient-Pass-1",
+  "dateOfBirth": "1990-05-01",
+  "gender": "Male",
+  "chronicConditions": "None"
+}
+
+### 2) تأكيد الإيميل بالكود (بيرجّع token)
+POST {{host}}/api/auth/verify-otp
+Content-Type: application/json
+
+{
+  "email": "patient1@test.local",
+  "code": "123456"
+}
+
+### 3) تسجيل الدخول
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "patient1@test.local",
+  "password": "Patient-Pass-1"
+}
+
+### 4) مين أنا
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 5) الربط بدكتور بالكود بتاعه
+POST {{host}}/api/patient/link-doctor
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "doctorCode": "MS-1234"
+}
+
+### 6) تسجيل قياسات حيوية
+POST {{host}}/api/vitals
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "heartRate": 82,
+  "systolicPressure": 125,
+  "diastolicPressure": 80,
+  "oxygenSaturation": 98
+}
+
+### 7) التنبيهات
+GET {{host}}/api/notifications
+Authorization: Bearer {{token}}
+
+###

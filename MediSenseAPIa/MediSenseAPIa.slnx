@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MediSenseAPIa.csproj" />
+  <Project Path="../MediSenseAPIa.Tests/MediSenseAPIa.Tests.csproj" />
+</Solution>
